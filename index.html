@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Escala Mobile</title>
+    <script src="js/script.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header-row">
+        <h2>👮 Escala vigilantes USP</h2>
+        <button
+          class="btn-config"
+          onclick="abrirConfig()"
+          aria-label="Configurações"
+        >
+          ⚙️
+        </button>
+      </div>
+
+      <label>Data de Início:</label>
+      <input type="date" id="dataInput" />
+      <button class="btn-action" onclick="gerarLista30Dias()">
+        Ver Escala Mensal
+      </button>
+
+      <div id="tabelaContainer" class="table-wrapper" style="display: none">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 20%">Data</th>
+              <th style="width: 20%">Dia</th>
+              <th style="width: 20%">1º</th>
+              <th style="width: 20%">2º</th>
+              <th style="width: 20%">3º</th>
+            </tr>
+          </thead>
+          <tbody id="corpoTabela"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div
+      id="modalConfig"
+      class="modal-overlay"
+      onclick="fecharSeClicarFora(event)"
+    >
+      <div class="modal-content">
+        <h3 style="margin-top: 0">⚙️ Ajuste Inicial</h3>
+        <p id="config">Defina quem começa o a Escala:</p>
+
+        <div class="config-group">
+          <label>Segunda a Sexta:</label>
+          <select id="confSemana">
+            <option value="0">Ricardo (padão)</option>
+            <option value="1">Edson</option>
+            <option value="2">Irapuan</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <label>Sábados:</label>
+          <select id="confSabado">
+            <option value="0">Ricardo (padão)</option>
+            <option value="1">Edson</option>
+            <option value="2">Irapuan</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <label>Domingos:</label>
+          <select id="confDomingo">
+            <option value="0">Ricardo (padrão)</option>
+            <option value="1">Edson</option>
+            <option value="2">Irapuan</option>
+          </select>
+        </div>
+
+        <div class="modal-buttons">
+          <button class="btn-modal btn-cancel" onclick="fecharConfig()">
+            Voltar
+          </button>
+          <button class="btn-modal btn-save" onclick="salvarConfig()">
+            Salvar
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
